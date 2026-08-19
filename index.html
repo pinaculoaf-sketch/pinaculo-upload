@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>Envio de Arquivos — Pináculo</title>
+  <meta name="description" content="Envie os arquivos e projetos da sua construtora com segurança para a Pináculo.">
+  <meta name="theme-color" content="#ffffff">
+  
+  <!-- Favicon e Ícones -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  
+  <!-- Fontes Google (Inter e Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Container Principal -->
+  <main class="upload-wrapper" id="mainWrapper">
+    
+    <!-- Cabeçalho Institucional -->
+    <header class="upload-header">
+      <div class="brand-logo-container">
+        <img src="logo.png" alt="Pináculo" class="brand-logo" />
+      </div>
+      <h1 class="main-title">Envie seus arquivos por aqui</h1>
+      <p class="subtitle">Organize os arquivos por projetos e envie diretamente para a nossa equipe.</p>
+    </header>
+
+    <!-- Card Principal -->
+    <section class="upload-card">
+      
+      <!-- Campo Nome da Construtora / Empresa -->
+      <div class="form-group company-group" id="companyGroup">
+        <label for="companyName" class="form-label">
+          Nome da Construtora / Empresa <span class="required-star">*</span>
+        </label>
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18M3 7v14M21 7v14M6 7V3h12v4M9 11h.01M9 15h.01M15 11h.01M15 15h.01"/>
+          </svg>
+          <input 
+            type="text" 
+            id="companyName" 
+            name="companyName" 
+            placeholder="Ex: Construtora Alfa ou Nome da sua Empresa" 
+            autocomplete="organization"
+            required
+          />
+        </div>
+        <span class="field-error" id="companyError" style="display: none;">Por favor, informe o nome da construtora/empresa.</span>
+      </div>
+
+      <!-- Barra de Progresso Global (visível durante o upload) -->
+      <div class="global-progress-card" id="globalProgressCard" style="display: none;">
+        <div class="global-progress-header">
+          <span class="global-progress-title" id="globalProgressTitle">Enviando projetos...</span>
+          <span class="global-progress-percent" id="globalProgressPercent">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="globalProgressBarFill"></div>
+        </div>
+        <div class="global-progress-details">
+          <span id="globalProgressCount">0 de 0 arquivos</span>
+          <span id="globalProgressSize">0 MB / 0 MB</span>
+        </div>
+      </div>
+
+      <!-- Container Dinâmico de Projetos -->
+      <div class="projects-container" id="projectsContainer">
+        <!-- Os cards de projeto serão renderizados dinamicamente pelo JavaScript -->
+      </div>
+
+      <!-- Botão Adicionar Outro Projeto -->
+      <div class="add-project-wrapper" id="addProjectWrapper">
+        <button type="button" class="btn-add-project" id="btnAddProject">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Adicionar outro projeto</span>
+        </button>
+      </div>
+
+      <!-- Botão Principal de Envio -->
+      <div class="action-container" id="actionContainer">
+        <button type="button" class="btn-primary" id="btnSubmit" disabled>
+          <span class="btn-text" id="btnSubmitText">Enviar arquivos</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Estado de Sucesso Total -->
+      <div class="status-box success-box" id="successBox" style="display: none;">
+        <div class="status-icon success-icon">✓</div>
+        <h2 class="status-title">Arquivos enviados com sucesso!</h2>
+        <p class="status-desc">Todos os projetos e arquivos foram recebidos e organizados na pasta da sua empresa no Google Drive.</p>
+        <button type="button" class="btn-secondary" id="btnSendMore">Enviar novos projetos</button>
+      </div>
+
+      <!-- Estado de Erro Geral -->
+      <div class="status-box error-box" id="generalErrorBox" style="display: none;">
+        <div class="status-icon error-icon">✕</div>
+        <h2 class="status-title">Não foi possível concluir todos os envios</h2>
+        <p class="status-desc" id="generalErrorMessage">Alguns arquivos encontraram instabilidade. Você pode tentar reenviar os itens pendentes.</p>
+        <button type="button" class="btn-secondary" id="btnRetryFailed">Tentar novamente</button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Script da Aplicação -->
+  <script src="app.js"></script>
+</body>
+</html>
